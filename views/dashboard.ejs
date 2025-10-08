@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    
+
+<div class="container">
+    <!-- Sol taraf: kullanıcı bilgileri -->
+    <div class="left">
+        <% if (user) { %>
+            <h1>Hoşgeldin <%= user.firstName %>!</h1>
+            <p>Kullanıcı bilgilerin:</p>
+            <p><strong>Kullanıcı Adı:</strong> <%= user.username %></p>
+            <p><strong>E-posta:</strong> <%= user.email %></p>
+            <p><strong>Telefon:</strong> <%= user.phone %></p>
+            <p><strong>Adres:</strong> <%= user.address %></p>
+        <% } else { %>
+            <h1>Dashboard</h1>
+            <p>Giriş yapmadınız.</p>
+        <% } %>
+    </div>
+
+    <!-- Sağ taraf: profil ve arama -->
+    <div class="right">
+        <% if (user) { %>
+            <!-- Profil Güncelleme Butonu -->
+            <div class="profile-section">
+                <a href="/profile/<%= user._id %>"><button class="btn">Profilimi Düzenle</button></a>
+            </div>
+
+           
+            
+                </form>
+            </div><%- include('partials/navbar', { user: user }) %>
+        <% } else { %>
+            <a href="/login"><button class="btn">Giriş Yap</button></a>
+        <% } %>
+    </div>
+    
+</div>
+</body>
+</html>

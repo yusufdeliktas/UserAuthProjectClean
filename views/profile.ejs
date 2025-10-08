@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Profil</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+   
+
+<div class="container">
+    <!-- Sol taraf -->
+    <div class="left">
+        <h1>Profilim</h1>
+        <p>Bilgilerini güncelleyebilirsin.</p>
+        <% if (error) { %>
+            <div class="error"><%= error %></div>
+        <% } %>
+    </div>
+
+    <!-- Sağ taraf -->
+    <div class="right">
+        <form action="/profile/<%= user._id %>" method="POST">
+            <input type="text" name="firstName" value="<%= user.firstName %>" required>
+            <input type="text" name="lastName" value="<%= user.lastName %>" required>
+            <input type="email" name="email" value="<%= user.email %>" required>
+            <input type="text" name="phone" value="<%= user.phone %>" required pattern="\d{6,15}">
+            <input type="text" name="address" value="<%= user.address %>" required>
+            <button type="submit">Güncelle</button>
+        </form>
+    </div>
+    <%- include('partials/navbar_profile', { user: user }) %> <!-- user objesi varsa çıkış ve diğer linkler görünür -->
+</div>
+</body>
+</html>

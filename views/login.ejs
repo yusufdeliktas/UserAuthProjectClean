@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Giriş Yap</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container">
+    <!-- Sol taraf -->
+    <div class="left">
+        <h1>Giriş Yap</h1>
+        <p>Kullanıcı adın ve şifrenle giriş yap.</p>
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+    </div>
+
+    <!-- Sağ taraf -->
+    <div class="right">
+        <form action="/login" method="POST">
+            <input type="text" name="username" placeholder="Kullanıcı Adı" required>
+            <input type="password" name="password" placeholder="Şifre" required>
+            <button type="submit">Giriş Yap</button>
+        </form>
+        <p>Hesabın yok mu? <a href="/register">Kayıt Ol</a></p>
+    </div>
+</div>
+</body>
+</html>
