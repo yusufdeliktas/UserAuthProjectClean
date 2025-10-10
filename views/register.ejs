@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <title>Kayıt Ol</title>
 <link rel="stylesheet" href="/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 </head>
 <body>
 <div class="container">
-    <!-- Sol taraf -->
     <div class="left">
         <h1>Kayıt Ol</h1>
         <p>Bilgilerini gir ve hemen kaydol!</p>
@@ -16,7 +16,6 @@
         <% } %>
     </div>
 
-    <!-- Sağ taraf -->
     <div class="right">
         <form action="/register" method="POST">
             <input type="text" name="firstName" placeholder="Ad" required>
@@ -24,12 +23,49 @@
             <input type="text" name="username" placeholder="Kullanıcı Adı" required>
             <input type="password" name="password" placeholder="Şifre" required>
             <input type="email" name="email" placeholder="E-posta" required>
-            <input type="text" name="phone" placeholder="Telefon" required>
+
+            <!-- Ülke kodu + telefon -->
+            <div class="phone-group">
+                <select id="countryCode" name="countryCode" required>
+                    <option value="">Ülke Seçin</option>
+                </select>
+                <input type="text" name="phone" placeholder="Telefon" required>
+            </div>
+
             <input type="text" name="address" placeholder="Adres" required>
             <button type="submit">Kayıt Ol</button>
         </form>
         <p>Zaten hesabın var mı? <a href="/login">Giriş Yap</a></p>
     </div>
 </div>
+
+<script>
+async function loadCountryCodes() {
+    try {
+        const response = await axios.get('https://restcountries.com/v3.1/all?fields=name,idd,flags');
+        const countries = response.data;
+
+        const select = document.getElementById('countryCode');
+        select.innerHTML = '<option value="">Ülke Seçin</option>';
+
+        countries
+            .sort((a, b) => a.name.common.localeCompare(b.name.common))
+            .forEach(country => {
+                if (country.idd && country.idd.root) {
+                    const code = country.idd.root + (country.idd.suffixes ? country.idd.suffixes[0] : '');
+                    const option = document.createElement('option');
+                    option.value = code;
+                    option.textContent = `${country.flag || ''} ${country.name.common} (${code})`;
+                    select.appendChild(option);
+                }
+            });
+    } catch (err) {
+        console.error('Ülke kodları alınamadı:', err);
+        document.getElementById('countryCode').innerHTML = '<option>Hata oluştu</option>';
+    }
+}
+
+loadCountryCodes();
+</script>
 </body>
 </html>

@@ -5,88 +5,82 @@
 <title>Kullanıcı Ara</title>
 <link rel="stylesheet" href="/css/style.css">
 <style>
-    /* Tablo stilleri */
     .table-container {
         width: 100%;
         margin-top: 20px;
-        overflow-x: auto; /* mobilde kaydırma */
+        overflow-x: auto;
     }
-
     table {
         width: 100%;
         border-collapse: collapse;
-        table-layout: fixed; /* hücre genişliklerini sabitler */
-        word-wrap: break-word; /* uzun yazıları böler */
+        table-layout: fixed;
+        word-wrap: break-word;
     }
-
     th, td {
         border: 1px solid #ddd;
         padding: 10px;
         text-align: left;
         font-size: 14px;
     }
-
     th {
         background: #f2f2f2;
         font-weight: bold;
     }
-
     tr:nth-child(even) {
         background: #f9f9f9;
     }
-
     tr:hover {
         background: #f1f1f1;
     }
 </style>
 </head>
 <body>
-
-    
-
 <div class="container">
-    <!-- Sol taraf -->
     <div class="left">
         <h1>Kullanıcı Ara</h1>
         <p>İsim girerek kullanıcıyı bulabilirsiniz.</p>
     </div>
 
-    <!-- Sağ taraf -->
     <div class="right">
         <form action="/search" method="POST">
             <input type="text" name="query" placeholder="İsim, Soyisim veya Numara Giriniz" required>
             <button type="submit">Ara</button>
         </form>
 
-        <% if (result) { %>
-            <% if (typeof result === 'string') { %>
-                <p class="error"><%= result %></p>
-            <% } else { %>
-                <h2>Bulunan Kullanıcı</h2>
-                <div class="table-container">
-                    <table>
+        <% if (results && results.length > 0) { %>
+            <h2>Bulunan Kullanıcılar</h2>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>#</th>
+                        <th>Ad</th>
+                        <th>Soyad</th>
+                        <th>Kullanıcı Adı</th>
+                        <th>E-posta</th>
+                        <th>Telefon</th>
+                        <th>Adres</th>
+                    </tr>
+                    <% results.forEach((r, index) => { %>
                         <tr>
-                            <th>Ad</th>
-                            <th>Soyad</th>
-                            <th>Kullanıcı Adı</th>
-                            <th>E-posta</th>
-                            <th>Telefon</th>
-                            <th>Adres</th>
+                            <td><%= index + 1 %></td>
+                            <td><%= r.firstName %></td>
+                            <td><%= r.lastName %></td>
+                            <td><%= r.username %></td>
+                            <td><%= r.email %></td>
+                            <td><%= r.phone %></td>
+                            <td><%= r.address %></td>
                         </tr>
-                        <tr>
-                            <td><%= result.firstName %></td>
-                            <td><%= result.lastName %></td>
-                            <td><%= result.username %></td>
-                            <td><%= result.email %></td>
-                            <td><%= result.phone %></td>
-                            <td><%= result.address %></td>
-                        </tr>
-                    </table>
-                </div>
+                    <% }) %>
+                </table>
+            </div>
+        <% } else { %>
+            <% if (typeof message !== 'undefined' && message) { %>
+                <p class="error"><%= message %></p>
             <% } %>
         <% } %>
     </div>
-   <%- include('partials/navbar_search', { user: typeof user !== 'undefined' ? user : null }) %>
-</div> 
+
+    <%- include('partials/navbar_search', { user: typeof user !== 'undefined' ? user : null }) %>
+</div>
 </body>
 </html>

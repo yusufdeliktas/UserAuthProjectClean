@@ -13,7 +13,7 @@ body {
 .container {
     display: flex;
     width:90%;
-    max-width: 1400;
+    max-width: 1400px;
     height: 600px;
     background: #fff;
     border-radius: 12px;
@@ -100,6 +100,29 @@ form {
     }
 }
 
+/* Telefon ve ülke kodu kutucuğu özel stil */
+.phone-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.phone-group select {
+    width: 100px;       /* ülke kodu kutusu daraltıldı */
+    padding: 6px;
+    font-size: 13px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.phone-group input {
+    width: 180px;       /* telefon numarası kutusu daraltıldı */
+    padding: 6px;
+    font-size: 13px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
 /* Tablo stilleri */
 table {
     width: 100%;
@@ -135,6 +158,7 @@ tr:hover {
     width: 100%;
     overflow-x: visible; /* mobilde yatay scroll */
 }
+
 .nav-bar {
     width: 100%;
     background: #4CAF50;

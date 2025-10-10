@@ -19,6 +19,7 @@ const userSchema = new mongoose.Schema({
     username: String,
     password: String,
     email: String,
+    countryCode: String,
     phone: String,
     address: String
 });
@@ -48,14 +49,17 @@ app.get('/', (req, res) => {
 // Register
 app.get('/register', (req, res) => res.render('register', { error: null }));
 app.post('/register', async (req, res) => {
-    const { firstName, lastName, username, password, email, phone, address } = req.body;
+ console.log(req.body);
+
+    const { firstName, lastName, username, password, email, phone, address, countryCode } = req.body;
 
     // Validasyon
     if (!email.includes('@')) return res.render('register', { error: "❌ Geçerli bir e-posta giriniz" });
     if (!/^\d{6,15}$/.test(phone)) return res.render('register', { error: "❌ Telefon numarası hatalı" });
-
+    if (!countryCode) return res.render('register', { error: "❌ Lütfen ülke seçin" });
+   
     try {
-        const user = new User({ firstName, lastName, username, password, email, phone, address });
+        const user = new User({ firstName, lastName, username, password, email, phone, address, countryCode });
         await user.save();
         res.redirect('/login');
     } catch (err) {
@@ -116,17 +120,21 @@ app.post('/profile/:id', async (req, res) => {
 });
 
 // Search
+// Search GET route
 app.get('/search', (req, res) => {
     const user = req.session?.user || null;
-    res.render('search', { result: null, user });
+    res.render('search', { results: [], user }); // 🔹 Başta boş dizi gönderiyoruz
 });
 
+// Search POST route
 app.post('/search', async (req, res) => {
     const { query } = req.body;
     const user = req.session?.user || null;
 
+    console.log("Query:", query); // 🔹 POST verisinin geldiğini kontrol et
+
     try {
-        const foundUser = await User.findOne({
+        const foundUsers = await User.find({
             $or: [
                 { firstName: { $regex: query, $options: 'i' } },
                 { lastName: { $regex: query, $options: 'i' } },
@@ -134,17 +142,19 @@ app.post('/search', async (req, res) => {
             ]
         });
 
-        if (foundUser) {
-            res.render('search', { result: foundUser, user });
+        if (foundUsers.length > 0) {
+            res.render('search', { results: foundUsers, user }); // 🔹 results ile gönderiyoruz
         } else {
-            res.render('search', { result: "❌ Kullanıcı bulunamadı", user });
+            res.render('search', { results: [], user, message: "❌ Kullanıcı bulunamadı" });
         }
 
     } catch (err) {
         console.error("Search hatası:", err);
-        res.render('search', { result: "❌ Hata: " + err.message, user });
+        res.render('search', { results: [], user, message: "❌ Hata: " + err.message });
     }
 });
+
+
 
 // Logout
 app.get('/logout', (req, res) => {
